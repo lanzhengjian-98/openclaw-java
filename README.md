@@ -49,11 +49,20 @@ target/openclaw-java-0.1.0-SNAPSHOT-shaded.jar
 
 ### 2. 创建配置文件
 
+项目根目录提供了 `openclaw.yml.example` 作为配置模板，复制后填入你的密钥即可：
+
 ```bash
-mkdir -p ~/.openclaw
+cp openclaw.yml.example openclaw.yml
 ```
 
-新建 `~/.openclaw/openclaw.yml`：
+也可以放到用户目录（推荐，避免误提交）：
+
+```bash
+mkdir -p ~/.openclaw
+cp openclaw.yml.example ~/.openclaw/openclaw.yml
+```
+
+然后编辑 `openclaw.yml`，填入你的 API Key 和 Bot Token。完整示例：
 
 ```yaml
 agent:
