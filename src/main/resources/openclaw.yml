@@ -1,0 +1,52 @@
+# OpenClaw Java — Default Configuration
+# -----------------------------------------------------------------------
+# Override strategy (highest wins):
+#   1. ~/.openclaw/openclaw.yml  (user config)
+#   2. $OPENCLAW_CONFIG env var pointing to a file
+#   3. --config CLI flag
+#   4. This bundled file (defaults)
+#
+# Environment variable shortcuts (always override YAML values):
+#   ANTHROPIC_API_KEY   → llm.anthropic.apiKey
+#   TELEGRAM_BOT_TOKEN  → channels.telegram.botToken
+# -----------------------------------------------------------------------
+
+gateway:
+  host: "127.0.0.1"
+  port: 18790
+  auth:
+    token: ""          # empty = auto-generate on first start
+
+agent:
+  provider: "qwen"           # anthropic | qwen
+  model: "qwen3.5-plus"
+  thinkingLevel: "medium"    # minimal | low | medium | high | xhigh
+  historyLimit: 40
+  maxTokens: 4096
+  basePrompt: |
+    You are Claw, a helpful personal AI assistant.
+    Be concise, accurate, and thoughtful in your responses.
+    When using tools, prefer the minimum number of steps needed.
+
+llm:
+  anthropic:
+    apiKey: "${ANTHROPIC_API_KEY}"   # resolved from env var at startup
+  qwen:
+    apiKey: "sk-xxx"   # resolved from env var at startup
+    baseUrl: "https://coding.dashscope.aliyuncs.com/v1"
+
+channels:
+  telegram:
+    enabled: true
+    botToken: "xxx"  # resolved from env var at startup
+    dmPolicy: "open"     # open | allowlist | closed
+    allowlist: []        # Telegram user IDs (long) — used when dmPolicy=allowlist
+  webchat:
+    enabled: false
+    port: 8080
+
+skills:
+  allowBundled: []     # empty = all bundled skills allowed
+  load:
+    watch: true
+    watchDebounceMs: 250

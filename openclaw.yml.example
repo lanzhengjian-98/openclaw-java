@@ -1,0 +1,59 @@
+# OpenClaw Java — 配置示例
+# -----------------------------------------------------------------------
+# 使用方法：
+#   cp openclaw.yml.example openclaw.yml
+#   编辑 openclaw.yml，填入你的 API Key 和 Bot Token
+#
+# 配置优先级（高到低）：
+#   1. ~/.openclaw/openclaw.yml（用户目录配置）
+#   2. $OPENCLAW_CONFIG 环境变量指向的文件
+#   3. --config CLI 参数指定的文件
+#   4. classpath 内置默认配置
+#
+# 环境变量快捷覆盖（始终优先于 YAML）：
+#   DASHSCOPE_API_KEY   → llm.qwen.apiKey
+#   ANTHROPIC_API_KEY   → llm.anthropic.apiKey
+#   TELEGRAM_BOT_TOKEN  → channels.telegram.botToken
+# -----------------------------------------------------------------------
+
+gateway:
+  host: "127.0.0.1"
+  port: 18790
+  auth:
+    token: ""          # 留空则首次启动自动生成，保存于 ~/.openclaw/token
+
+agent:
+  provider: "qwen"           # qwen | anthropic
+  model: "qwen3.5-plus"      # 使用的模型名称
+  thinkingLevel: "medium"    # minimal | low | medium | high | xhigh
+  historyLimit: 40
+  maxTokens: 4096
+  basePrompt: |
+    你是 Claw，一个好用的个人 AI 助手。
+    回答简洁、准确、有思考性。
+    使用工具时，优先选择步骤最少的方案。
+
+llm:
+  anthropic:
+    apiKey: "${ANTHROPIC_API_KEY}"   # 或直接填写：sk-ant-xxxxxxxx
+  qwen:
+    apiKey: "sk-xxxxxxxxxxxxxxxxxxxxxxxx"   # 阿里百炼 API Key
+    baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    # 阿里百炼 Coding Plan 用户请使用：
+    # baseUrl: "https://coding.dashscope.aliyuncs.com/v1"
+
+channels:
+  telegram:
+    enabled: true
+    botToken: "123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  # BotFather 颁发的 Token
+    dmPolicy: "open"     # open | allowlist | closed
+    allowlist: []        # dmPolicy=allowlist 时填写允许的 Telegram 用户 ID（长整型）
+  webchat:
+    enabled: false
+    port: 8080
+
+skills:
+  allowBundled: []     # 留空表示允许所有内置 skill
+  load:
+    watch: true
+    watchDebounceMs: 250
